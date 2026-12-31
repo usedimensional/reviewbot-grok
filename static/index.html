@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviewbot</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%238f2d2a'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='11' font-family='Georgia' fill='%23fff8f2'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <p class="kicker">Code review</p>
+    <h1>Reviewbot</h1>
+    <p class="lede">Paste a snippet. Get a review. Come back to it later.</p>
+  </header>
+  <main>
+    <div class="split">
+      <section class="card" aria-labelledby="compose-title">
+        <h2 id="compose-title">New review</h2>
+        <form id="review-form">
+          <label for="user">Name</label>
+          <input id="user" name="user" type="text" maxlength="80" autocomplete="nickname" placeholder="How should we file this?" required>
+          <label for="code">Code</label>
+          <textarea id="code" name="code" spellcheck="false" maxlength="200000" placeholder="Paste a function, a diff, or a whole file." required></textarea>
+          <div class="actions">
+            <button id="submit" type="submit">Get a review</button>
+            <p class="hint">Cmd or Ctrl + Enter from the editor.</p>
+          </div>
+        </form>
+        <p id="status" class="notice" role="status"></p>
+        <p id="form-error" class="notice error" role="alert"></p>
+      </section>
+      <section class="card" aria-labelledby="result-title">
+        <h2 id="result-title">Review</h2>
+        <p id="result-empty">Your review will show up here.</p>
+        <div id="result-body" hidden>
+          <p id="result-meta"></p>
+          <h3>Code</h3>
+          <pre id="result-code" class="code-view"></pre>
+          <h3>Notes</h3>
+          <pre id="result-review" class="review-text"></pre>
+        </div>
+      </section>
+    </div>
+    <section class="card history-card" aria-labelledby="history-title">
+      <div class="history-head">
+        <h2 id="history-title">Past reviews</h2>
+        <p id="history-count"></p>
+      </div>
+      <label for="search">Search</label>
+      <input id="search" type="search" placeholder="Search this name's code and reviews" autocomplete="off">
+      <p id="history-empty">Enter a name to see saved reviews.</p>
+      <ul id="history" class="history-list"></ul>
+    </section>
+  </main>
+  <footer>
+    <p>Reviews stay on this server, under the name you type.</p>
+  </footer>
+  <noscript>
+    <p class="noscript">Reviewbot needs JavaScript to request a review.</p>
+  </noscript>
+  <script src="/static/app.js"></script>
+</body>
+</html>

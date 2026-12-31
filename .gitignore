@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+reviews.db
+reviews.db-wal
+reviews.db-shm
